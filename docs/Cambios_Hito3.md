@@ -25,13 +25,13 @@ que la etapa final pide código intermedio: el LLVM IR cumple ese requisito.
    temporal para no dejar CSV sueltos.
 6. **tools/benchmark.py** (nuevo) y **ejemplos/** (`comparar_creditos.fin`, `estres.fin`).
 7. **docs/**: Arquitectura y Plan de validación actualizados; nuevos `Resultados_Validacion.md`,
-   `Resultados_Tiempos.md`, `Guion_Video_Final.md`, informe final y presentación final.
+   `Resultados_Tiempos.md`, informe final y presentación final.
 8. **README.md** y **demo.sh** actualizados al trabajo final.
 
 ## Qué falta (lo hace el grupo)
 1. (Hecho 01/12/2026) El informe final y el del Hito 2 usan la carátula del grupo tal cual (con el
    logo de la UPC); los títulos y subtítulos van en negro. El informe parcial y la portada de la
    presentación tienen los mismos datos del grupo.
-2. Subir el repositorio a GitHub y adjuntar el ZIP en la entrega.
-3. Grabar el video (máx. 5 min) siguiendo `docs/Guion_Video_Final.md` y `./demo.sh`.
+2. (Hecho 01/12/2026) Subir el repositorio a GitHub. Adjuntar el ZIP en la entrega.
+3. Grabar el video (máx. 5 min) siguiendo `./demo.sh`.
 4. Ensayar la sustentación (notas del orador en la presentación).

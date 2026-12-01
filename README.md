@@ -88,4 +88,4 @@ E17 comisión o seguro inválido.
 - `ejemplos/` programas de demostración y de carga · `tools/benchmark.py` medición de tiempos
 - `tools/derivaciones.py` derivaciones más a la izquierda · `tools/oraculo.py` oráculo numérico
 - `docs/` informe final y de avances, presentación final (pptx/pdf), arquitectura, plan y resultados
-  de validación, derivaciones, guion del video
+  de validación y derivaciones
