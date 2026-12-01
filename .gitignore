@@ -1,0 +1,19 @@
+__pycache__/
+*.pyc
+*.jar
+.coverage
+
+# Hito 3
+*.csv
+*.o
+*.ll
+programa
+
+# Entornos virtuales y cachés de Python
+venv/
+.venv/
+env/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+htmlcov/

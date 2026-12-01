@@ -1,0 +1,5 @@
+// ESPERA: SIN
+// Hito 3: falta la llave de cierre del bloque.
+num n = 5;
+mientras (n > 0) {
+    n = n - 1;

@@ -1,0 +1,3 @@
+// ESPERA: SIN
+// Hito 3: falta un operando después del +.
+num x = 3 + ;

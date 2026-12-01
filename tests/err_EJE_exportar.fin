@@ -1,0 +1,4 @@
+// ESPERA: EJE
+// Hito 3: si el archivo no se puede crear (carpeta inexistente) se detecta en ejecución.
+prestamo p { monto: 5000 PEN; tea: 15%; plazo: 12; }
+exportar p, "carpeta_que_no_existe/p.csv";

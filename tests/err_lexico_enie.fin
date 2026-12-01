@@ -1,0 +1,3 @@
+// ESPERA: LEX
+// Hito 3: los identificadores no admiten ñ ni tildes.
+num año = 2026;

@@ -1,0 +1,3 @@
+// ESPERA: SIN
+// Hito 3: el bucle para usa desde/hasta, no "=".
+para i = 1 hasta 10 mostrar i;

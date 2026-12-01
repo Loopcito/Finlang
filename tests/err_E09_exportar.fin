@@ -1,0 +1,5 @@
+// ESPERA: E01 E09
+// Hito 3: 'exportar' solo acepta préstamos declarados.
+num n = 3;
+exportar n, "n.csv";
+exportar desconocido, "x.csv";

@@ -1,0 +1,15 @@
+// Programa de carga para medir tiempos (tools/benchmark.py).
+// Calcula la TCEA de un crédito a 20 años para 60 TEA distintas:
+// cada tcea() hace 200 iteraciones de bisección x 240 meses (unas 48 000 potencias).
+num k = 0;
+dinero[PEN] acumulado = 0 PEN;
+tasa mayor = 0%;
+para k desde 1 hasta 60 {
+    prestamo h { monto: 200000 PEN; tea: 5% + k * 0.25%; plazo: 240; comision: 10 PEN; seguro: 0.03%; }
+    acumulado = acumulado + cuota(h);
+    si (tcea(h) > mayor) {
+        mayor = tcea(h);
+    }
+}
+mostrar "Mayor TCEA:", mayor;
+mostrar "Suma de cuotas:", acumulado;

@@ -1,0 +1,6 @@
+// ESPERA: SIN
+// Hito 3: falta el paréntesis de cierre en la condición.
+num n = 5;
+si (n > 3 {
+    mostrar "mayor";
+}

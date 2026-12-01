@@ -1,0 +1,3 @@
+// ESPERA: LEX
+// Hito 3: el Y lógico es && (doble); un solo & no es un token.
+bool ok = verdadero & falso;

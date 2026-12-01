@@ -1,0 +1,3 @@
+// ESPERA: SIN
+// Hito 3: una palabra reservada no puede ser nombre de variable.
+num cuota = 500;

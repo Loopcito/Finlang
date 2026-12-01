@@ -1,0 +1,3 @@
+// ESPERA: LEX
+// Hito 3: el símbolo de moneda se escribe con su código (USD), no con $.
+dinero precio = $100;

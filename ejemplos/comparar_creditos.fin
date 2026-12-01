@@ -1,0 +1,21 @@
+// Ejemplo final (Hito 3): comparar dos ofertas de crédito hipotecario en soles
+// y elegir la de menor TCEA. Exporta ambos cronogramas a CSV.
+prestamo bancoA { monto: 250000 PEN; tea: 9.8%;  plazo: 240; comision: 12 PEN; seguro: 0.028%; }
+prestamo bancoB { monto: 250000 PEN; tea: 9.5%;  plazo: 240; comision: 45 PEN; seguro: 0.06%; }
+
+funcion pagoTotal(dinero[PEN] cuotaMes, num meses, dinero[PEN] comisionMes): dinero[PEN] {
+    retornar (cuotaMes + comisionMes) * meses;
+}
+
+mostrar "Banco A -> cuota:", cuota(bancoA), "TCEA:", tcea(bancoA);
+mostrar "Banco B -> cuota:", cuota(bancoB), "TCEA:", tcea(bancoB);
+mostrar "Pago total sin seguro A:", pagoTotal(cuota(bancoA), 240, 12 PEN);
+mostrar "Pago total sin seguro B:", pagoTotal(cuota(bancoB), 240, 45 PEN);
+
+si (tcea(bancoA) < tcea(bancoB)) {
+    mostrar "Conviene el Banco A (menor TCEA aunque su TEA sea mayor)";
+} sino {
+    mostrar "Conviene el Banco B";
+}
+exportar bancoA, "bancoA.csv";
+exportar bancoB, "bancoB.csv";

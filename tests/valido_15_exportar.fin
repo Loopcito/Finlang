@@ -1,0 +1,12 @@
+// ESPERA: OK
+// Hito 3: cronograma exportable a CSV (se abre en Excel o LibreOffice).
+prestamo auto { monto: 30000 USD; tea: 12%; plazo: 36; }
+prestamo consumo { monto: 10000 PEN; tea: 20%; plazo: 12; comision: 10 PEN; seguro: 0.08%; }
+exportar auto, "cronograma_auto.csv";
+exportar consumo, "cronograma_consumo.csv";
+si (tcea(consumo) > 20%) {
+    mostrar "TCEA consumo:", tcea(consumo);
+}
+// SALIDA: Cronograma de 'auto' exportado a cronograma_auto.csv (36 filas)
+// SALIDA: Cronograma de 'consumo' exportado a cronograma_consumo.csv (12 filas)
+// SALIDA: TCEA consumo: 23.6549%
