@@ -1,0 +1,155 @@
+// =====================================================================
+//  Simulador financiero familiar (ejemplo complejo, trabajo final)
+//  Una familia quiere comprar un departamento. El programa:
+//    1. calcula cuánto puede pagar al mes según sus ingresos,
+//    2. arma un plan de ahorro para la cuota inicial (mientras),
+//    3. compara tres ofertas hipotecarias por TCEA (funciones, si/sino),
+//    4. genera una tabla de sensibilidad TEA x plazo (para anidados),
+//    5. evalúa un crédito vehicular en dólares (convertir),
+//    6. muestra el cronograma de la mejor oferta y lo exporta a CSV.
+// =====================================================================
+
+// ---------- Datos de la familia ----------
+dinero[PEN] ingresoMensual = 12500 PEN;
+dinero[PEN] gastosFijos    = 4300 PEN;
+dinero[PEN] ahorroActual   = 18000 PEN;
+dinero[PEN] precioDepa     = 420000 PEN;
+tasa pctInicial            = 20%;
+tasa rentAhorro            = 0.45%;      // rendimiento mensual del depósito a plazo
+num tipoCambio             = 3.75;       // soles por dólar
+
+// ---------- Funciones auxiliares ----------
+
+// Máximo que la familia puede destinar a cuotas: 40% del ingreso libre.
+funcion capacidadPago(dinero[PEN] ingreso, dinero[PEN] gastos): dinero[PEN] {
+    dinero[PEN] libre = ingreso - gastos;
+    si (libre <= 0 PEN) retornar 0 PEN;
+    retornar libre * 40%;
+}
+
+// Meses que tarda en llegar a la meta ahorrando 'aporte' cada mes con
+// rendimiento 'r'; se detiene a los 'tope' meses si no la alcanza.
+funcion mesesParaMeta(dinero[PEN] inicial, dinero[PEN] aporte, tasa r,
+                      dinero[PEN] meta, num tope): num {
+    dinero[PEN] saldo = inicial;
+    num mes = 0;
+    mientras (saldo < meta && mes < tope) {
+        saldo = saldo + saldo * r + aporte;
+        mes = mes + 1;
+    }
+    si (saldo >= meta) retornar mes;
+    retornar -1;
+}
+
+// Pago total del crédito: cuotas + comisiones (sin seguro, que depende del saldo).
+funcion pagoTotal(dinero[PEN] cuotaMes, dinero[PEN] comisionMes, num meses): dinero[PEN] {
+    retornar (cuotaMes + comisionMes) * meses;
+}
+
+// Una oferta es viable si su cuota más comisión cabe en la capacidad de pago.
+funcion esViable(dinero[PEN] cuotaMes, dinero[PEN] comisionMes, dinero[PEN] capacidad): bool {
+    retornar cuotaMes + comisionMes <= capacidad;
+}
+
+// Clasifica el costo del crédito según su TCEA: 1 = bajo (< 9.5%), 2 = medio (< 12%), 3 = alto.
+funcion nivelCosto(tasa t): num {
+    si (t < 9.5%) retornar 1;
+    sino si (t < 12%) retornar 2;
+    sino retornar 3;
+}
+
+// ---------- 1. Capacidad de pago ----------
+dinero[PEN] capacidad = capacidadPago(ingresoMensual, gastosFijos);
+mostrar "== 1. Capacidad de pago ==";
+mostrar "Ingreso libre:", ingresoMensual - gastosFijos, "Cuota máxima:", capacidad;
+
+// ---------- 2. Plan de ahorro para la cuota inicial ----------
+dinero[PEN] inicialRequerida = precioDepa * pctInicial;
+dinero[PEN] montoCredito     = precioDepa - inicialRequerida;
+mostrar "== 2. Cuota inicial ==";
+mostrar "Inicial requerida:", inicialRequerida, "Ahorro actual:", ahorroActual;
+
+num mesesAhorro = 0;
+si (ahorroActual >= inicialRequerida) {
+    mostrar "Ya tienen la cuota inicial";
+} sino {
+    // Prueba aportes de 1500 a 3500 soles y se queda con el primero que llega en 3 años.
+    num aporteCientos = 15;
+    bool encontrado = falso;
+    mientras (!encontrado && aporteCientos <= 35) {
+        dinero[PEN] aporte = 100 PEN * aporteCientos;
+        num m = mesesParaMeta(ahorroActual, aporte, rentAhorro, inicialRequerida, 36);
+        si (m > 0) {
+            encontrado = verdadero;
+            mesesAhorro = m;
+            mostrar "Aportando", aporte, "al mes, la meta se alcanza en", m, "meses";
+        } sino {
+            aporteCientos = aporteCientos + 5;
+        }
+    }
+    si (!encontrado) mostrar "Con 3500 PEN al mes no alcanzan la meta en 3 años";
+}
+// Cuánto vale solo el ahorro actual al terminar el plan, gracias al rendimiento del depósito
+mostrar "Ahorro actual al final del plan:", capitalizar(ahorroActual, rentAhorro, mesesAhorro);
+
+// ---------- 3. Tres ofertas hipotecarias ----------
+prestamo bancoA { monto: montoCredito; tea: 8.9%;  plazo: 240; comision: 10 PEN; seguro: 0.028%; }
+prestamo bancoB { monto: montoCredito; tea: 8.4%;  plazo: 240; comision: 35 PEN; seguro: 0.055%; }
+prestamo bancoC { monto: montoCredito; tea: 9.6%;  plazo: 240; comision: 0 PEN;  seguro: 0.020%; }
+
+mostrar "== 3. Ofertas hipotecarias ==";
+mostrar "Monto a financiar:", montoCredito;
+mostrar "A: cuota", cuota(bancoA), "TEM", tasaMensual(bancoA), "TCEA", tcea(bancoA), "nivel", nivelCosto(tcea(bancoA));
+mostrar "B: cuota", cuota(bancoB), "TEM", tasaMensual(bancoB), "TCEA", tcea(bancoB), "nivel", nivelCosto(tcea(bancoB));
+mostrar "C: cuota", cuota(bancoC), "TEM", tasaMensual(bancoC), "TCEA", tcea(bancoC), "nivel", nivelCosto(tcea(bancoC));
+mostrar "Interés total A, B, C:", interesTotal(bancoA), interesTotal(bancoB), interesTotal(bancoC);
+mostrar "Pago total sin seguro A:", pagoTotal(cuota(bancoA), 10 PEN, 240);
+mostrar "Pago total sin seguro B:", pagoTotal(cuota(bancoB), 35 PEN, 240);
+mostrar "Pago total sin seguro C:", pagoTotal(cuota(bancoC), 0 PEN, 240);
+
+// Elige la oferta viable con menor TCEA (1 = A, 2 = B, 3 = C, 0 = ninguna)
+num mejor = 0;
+tasa mejorTcea = 100%;
+si (esViable(cuota(bancoA), 10 PEN, capacidad) && tcea(bancoA) < mejorTcea) { mejor = 1; mejorTcea = tcea(bancoA); }
+si (esViable(cuota(bancoB), 35 PEN, capacidad) && tcea(bancoB) < mejorTcea) { mejor = 2; mejorTcea = tcea(bancoB); }
+si (esViable(cuota(bancoC), 0 PEN, capacidad) && tcea(bancoC) < mejorTcea) { mejor = 3; mejorTcea = tcea(bancoC); }
+
+si (mejor == 0) mostrar "Ninguna oferta cabe en la capacidad de pago";
+sino si (mejor == 1) mostrar "Mejor oferta: Banco A con TCEA", mejorTcea;
+sino si (mejor == 2) mostrar "Mejor oferta: Banco B con TCEA", mejorTcea;
+sino mostrar "Mejor oferta: Banco C con TCEA", mejorTcea;
+
+// ---------- 4. Sensibilidad: cuota según TEA y plazo ----------
+// Filas: TEA de 8% a 11%; columnas: 15, 20 y 25 años. Marca con * lo que no cabe.
+mostrar "== 4. Cuota por TEA y plazo (* = no cabe) ==";
+para i desde 8 hasta 11 {
+    tasa teaFila = 1% * i;
+    para quinquenio desde 3 hasta 5 {          // 3, 4 y 5 bloques de 5 años
+        num meses = quinquenio * 60;
+        prestamo sim { monto: montoCredito; tea: teaFila; plazo: meses; }
+        si (cuota(sim) <= capacidad) mostrar teaFila, meses, cuota(sim);
+        sino mostrar teaFila, meses, cuota(sim), "*";
+    }
+}
+
+// ---------- 5. Crédito vehicular en dólares ----------
+prestamo auto { monto: 18000 USD; tea: 13.5%; plazo: 48; comision: 4 USD; seguro: 0.04%; }
+dinero[PEN] cuotaAutoSoles = convertir(cuota(auto), PEN, tipoCambio);
+dinero[PEN] cuotaDepa = cuota(bancoA);
+si (mejor == 2) cuotaDepa = cuota(bancoB);
+si (mejor == 3) cuotaDepa = cuota(bancoC);
+mostrar "== 5. Crédito vehicular ==";
+mostrar "Cuota auto:", cuota(auto), "=", cuotaAutoSoles, "TCEA", tcea(auto), "nivel", nivelCosto(tcea(auto));
+si (cuotaDepa + cuotaAutoSoles <= capacidad)
+    mostrar "Pueden tomar ambos créditos";
+sino
+    mostrar "No conviene tomar ambos: se pasan por", cuotaDepa + cuotaAutoSoles - capacidad;
+
+// ---------- 6. Cronograma y exportación ----------
+mostrar "== 6. Cronograma del crédito vehicular ==";
+cronograma auto;
+exportar bancoA, "hipoteca_bancoA.csv";
+exportar bancoB, "hipoteca_bancoB.csv";
+exportar bancoC, "hipoteca_bancoC.csv";
+exportar auto,   "vehicular.csv";
+mostrar "Cronogramas exportados a CSV";

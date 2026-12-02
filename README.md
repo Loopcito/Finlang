@@ -7,7 +7,7 @@ Compilador con **ANTLR4 + Python** (front end) y **LLVM IR vía llvmlite** (back
   `capitalizar`), semántico completo (E01–E17) y generación de LLVM IR con ejecución JIT.
 - Hito 3 (final): cronograma exportable a CSV (`exportar`), optimización con los pases de LLVM
   (`-O1`/`-O2`/`-O3`), ejecutable nativo (`--exe`), medición de tiempos (`--tiempos`, `--stats`,
-  `tools/benchmark.py`) y resultados de validación (80 pruebas, todas pasan).
+  `tools/benchmark.py`) y resultados de validación (87 pruebas, todas pasan).
 
 ## Requisitos
 - Java 11+ y Python 3.10+ (probado con Python 3.13 en Linux x86_64)
@@ -53,6 +53,16 @@ Compilador con **ANTLR4 + Python** (front end) y **LLVM IR vía llvmlite** (back
     exportar auto, "auto.csv";                  // Hito 3: cronograma en CSV (Excel / LibreOffice)
 
 Ejemplo completo: `ejemplos/comparar_creditos.fin` compara dos hipotecas y elige la de menor TCEA.
+
+Ejemplo complejo: `ejemplos/simulador_familiar.fin` (155 líneas) simula la compra de un departamento:
+capacidad de pago, plan de ahorro con `mientras`, tres hipotecas comparadas por TCEA con 5 funciones,
+tabla de sensibilidad TEA × plazo con `para` anidados, un crédito vehicular en USD con `convertir`,
+cronograma y 4 CSV exportados. `tests/simulador.py` verifica todos sus resultados con numpy-financial:
+
+    python main.py ejemplos/simulador_familiar.fin --run
+
+Para escribir y compilar un programa nuevo paso a paso (demostración en vivo), ver
+`docs/Guia_En_Vivo.md`; el resultado final está en `ejemplos/mi_credito.fin`.
 
 ## Nota sobre el IR optimizado
 llvmlite 0.50 trae LLVM 22. El IR de `--ir` sin optimizar se puede ejecutar con `lli` o compilar con

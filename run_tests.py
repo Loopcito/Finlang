@@ -9,6 +9,8 @@
    y TCEA con un oráculo independiente (numpy-financial).
 4. Optimización (Hito 3): tests/optimizacion.py comprueba que cada programa válido da
    la misma salida sin optimizar (-O0), optimizado (-O2, -O3) y como ejecutable nativo.
+5. Ejemplo complejo: tests/simulador.py recalcula todos los resultados de
+   ejemplos/simulador_familiar.fin y sus 4 CSV con numpy-financial.
 
 Uso: python run_tests.py [--solo-frontend]
 """
@@ -56,7 +58,7 @@ for path in sorted(glob.glob(os.path.join(HERE, "tests", "*.fin"))):
     if detalle:
         print("     ", detalle)
 
-for script in ("numericos.py", "optimizacion.py") if backend else ():
+for script in ("numericos.py", "optimizacion.py", "simulador.py") if backend else ():
     r = subprocess.run([sys.executable, os.path.join(HERE, "tests", script)], capture_output=True, text=True,
                        encoding="utf-8")
     print(r.stdout.rstrip())

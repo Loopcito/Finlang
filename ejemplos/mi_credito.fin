@@ -1,0 +1,31 @@
+// Mi programa FinLang: ¿me alcanza para un crédito hipotecario?
+dinero[PEN] sueldo = 7500 PEN;
+dinero[PEN] gastos = 3900 PEN;
+
+prestamo casa { monto: 120000 PEN; tea: 10.5%; plazo: 180; comision: 8 PEN; seguro: 0.03%; }
+
+mostrar "Cuota mensual:", cuota(casa);
+mostrar "TEM:", tasaMensual(casa), "TCEA:", tcea(casa);
+
+// La cuota no debe pasar del 40% de lo que me sobra cada mes
+funcion meAlcanza(dinero[PEN] c, dinero[PEN] ingreso, dinero[PEN] gasto): bool {
+    retornar c <= (ingreso - gasto) * 40%;
+}
+
+si (meAlcanza(cuota(casa), sueldo, gastos)) mostrar "La cuota entra en mi presupuesto";
+sino mostrar "La cuota es muy alta para mi sueldo";
+
+// ¿Cuánto pagaría con 10, 15 y 20 años?
+num meses = 120;
+mientras (meses <= 240) {
+    prestamo opcion { monto: 120000 PEN; tea: 10.5%; plazo: meses; }
+    mostrar meses, "meses: cuota", cuota(opcion), "interés total", interesTotal(opcion);
+    meses = meses + 60;
+}
+
+// Tengo ahorros en dólares
+dinero[USD] ahorro = 2000 USD;
+mostrar "Mis ahorros en soles:", convertir(ahorro, PEN, 3.75);
+
+exportar casa, "mi_cronograma.csv";
+mostrar "Cronograma guardado en mi_cronograma.csv";
